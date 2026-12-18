@@ -1,0 +1,40 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.jsonl
+*.db
+*.db-*
+*.evaluation.json
+database/*.db*
+outputs/*/*
+!outputs/*/.gitkeep
+
+# Editor and workstation settings
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Private Streamlit settings and local environments
+.streamlit/secrets.toml
+venv/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local storage, logs and downloaded models
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.log
+*.onnx

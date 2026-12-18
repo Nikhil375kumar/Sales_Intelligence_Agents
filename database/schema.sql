@@ -1,0 +1,12 @@
+PRAGMA journal_mode=WAL;
+CREATE TABLE IF NOT EXISTS assets(
+ id TEXT PRIMARY KEY, path TEXT UNIQUE NOT NULL, fingerprint TEXT NOT NULL,
+ status TEXT NOT NULL, draft TEXT NOT NULL, published TEXT, reviewer TEXT,
+ revision INTEGER NOT NULL, updated TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS links(
+ source TEXT REFERENCES assets(id), relation TEXT, target TEXT REFERENCES assets(id),
+ PRIMARY KEY(source,relation,target), CHECK(source<>target));
+CREATE TABLE IF NOT EXISTS vectors(asset TEXT PRIMARY KEY REFERENCES assets(id), model TEXT, data BLOB);
+CREATE VIRTUAL TABLE IF NOT EXISTS terms USING fts5(asset UNINDEXED, body, tokenize='porter unicode61');
+CREATE TABLE IF NOT EXISTS edits(id INTEGER PRIMARY KEY,asset TEXT,revision INTEGER,actor TEXT,changes TEXT,action TEXT,at TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS gaps(id INTEGER PRIMARY KEY, actor TEXT, request TEXT, at TEXT DEFAULT CURRENT_TIMESTAMP);
